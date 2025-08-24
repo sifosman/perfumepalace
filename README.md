@@ -1,16 +1,37 @@
-# Perfume Palace - E-commerce Website
+# Perfume Palace - E-commerce Application
 
-A modern, professional e-commerce website for selling perfumes, inspired by EMA Perfumes design.
+A modern, responsive e-commerce application for selling premium fragrances and perfumes. Built with React, Supabase, and styled-components.
+
+## 🚀 Live Demo
+
+- **Production URL**: https://perfume-2m7mpcw1r-sifosmans-projects.vercel.app
+- **Admin Dashboard**: https://perfume-2m7mpcw1r-sifosmans-projects.vercel.app/admin
+
+## 👨‍💼 Admin Credentials
+
+**Email**: admin@perfumepalace.com  
+**Password**: Admin123!@#
+
+*Note: You need to create this admin user in your Supabase dashboard first. See setup instructions below.*
 
 ## Features
 
-- 🛍️ Modern product catalog with filtering and search
-- 🛒 Shopping cart and checkout functionality
+### Customer Features
+- 🛍️ Browse perfume catalog with advanced filtering
+- 🔍 Search products by name, brand, or fragrance notes
+- 🛒 Shopping cart with persistent storage
+- 💳 Secure checkout process
 - 👤 User authentication and profile management
-- 📱 Responsive design for all devices
+- 📱 Fully responsive design
+- ⭐ Product reviews and ratings
+- 💝 Wishlist functionality
+
+### Admin Features
 - 🔐 Admin dashboard for product and inventory management
-- 💳 Payment integration ready
-- 🎨 Beautiful UI inspired by EMA Perfumes
+- 📊 Sales analytics and reporting
+- 👥 Customer management
+- 📦 Order management
+- 🏷️ Category and product management
 
 ## Tech Stack
 
@@ -22,13 +43,27 @@ A modern, professional e-commerce website for selling perfumes, inspired by EMA 
 
 ## Setup Instructions
 
-### 1. Install Dependencies
+### 1. Clone the Repository
+```bash
+git clone <your-repository-url>
+cd perfume-palace
+```
+
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 2. Configure Supabase
+### 3. Environment Setup
+- Copy `.env.example` to `.env.local`
+- Fill in your Supabase credentials:
+  ```
+  REACT_APP_SUPABASE_URL=your_supabase_url
+  REACT_APP_SUPABASE_ANON_KEY=your_supabase_anon_key
+  ```
+
+### 4. Configure Supabase
 
 1. Go to your Supabase project: https://supabase.com/dashboard/project/evltceqfdggshvrkfmwb/
 2. Navigate to **Settings** → **API**
@@ -40,26 +75,58 @@ const supabaseUrl = 'https://evltceqfdggshvrkfmwb.supabase.co'
 const supabaseKey = 'YOUR_ACTUAL_ANON_KEY_HERE' // Replace with your real anon key
 ```
 
-### 3. Set Up Database Schema
+### 5. Database Setup
+- Follow instructions in `setup-database.md`
+- Run the SQL schema in your Supabase project
 
 1. Go to your Supabase project dashboard
 2. Navigate to **SQL Editor**
 3. Copy and paste the contents of `supabase-schema.sql`
 4. Run the SQL script to create all tables and policies
 
-### 4. Configure Authentication
+### 6. Create Admin User
+**Important**: Create the admin user to access the backend dashboard:
+
+1. Go to your Supabase project dashboard
+2. Navigate to **Authentication > Users**
+3. Click **"Add user"** or **"Invite user"**
+4. Use these credentials:
+   - **Email**: `admin@perfumepalace.com`
+   - **Password**: `Admin123!@#`
+5. In the **User Metadata** section, add:
+   ```json
+   {
+     "role": "admin"
+   }
+   ```
+6. Run the SQL script in `create-admin-user.sql` to create the user profile
+
+### 7. Configure Authentication
 
 1. In Supabase dashboard, go to **Authentication** → **Settings**
 2. Add your site URL: `http://localhost:3000`
 3. Configure redirect URLs for production later
 
-### 5. Start Development Server
+### 8. Start Development Server
 
 ```bash
 npm start
 ```
 
 The application will open at `http://localhost:3000`
+
+### 9. Build for Production
+```bash
+npm run build
+```
+
+### 10. Deploy to Vercel
+```bash
+npm install -g vercel
+vercel --prod
+```
+
+**Remember to add your Supabase environment variables in the Vercel dashboard!**
 
 ## Database Schema
 
