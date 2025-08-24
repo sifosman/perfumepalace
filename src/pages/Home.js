@@ -4,39 +4,34 @@ import styled from 'styled-components';
 import { motion } from 'framer-motion';
 import { ArrowRight, Star, Truck, Shield, RefreshCw } from 'lucide-react';
 import { dbHelpers } from '../lib/supabase';
+import CategoriesSection from '../components/CategoriesSection';
 
 const HomeContainer = styled.div`
   min-height: 100vh;
 `;
 
 const HeroSection = styled.section`
-  background: linear-gradient(135deg, #f8f8f8 0%, #e8e8e8 100%);
-  padding: 4rem 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.6)), 
+             url('https://www.emaperfumes.co.za/wp-content/uploads/2025/03/home-main-banner.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 6rem 0;
   position: relative;
   overflow: hidden;
+  color: white;
   
   @media (max-width: 768px) {
-    padding: 3rem 0;
+    padding: 4rem 0;
+    background-attachment: scroll;
+    background-image: linear-gradient(135deg, rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
+                     url('https://www.emaperfumes.co.za/wp-content/uploads/2025/03/home-main-banner-768x384.jpg');
   }
   
   @media (max-width: 480px) {
-    padding: 2rem 0;
-  }
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 50%;
-    height: 100%;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="perfume" patternUnits="userSpaceOnUse" width="20" height="20"><circle cx="10" cy="10" r="1" fill="%23d4af37" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23perfume)"/></svg>') repeat;
-    opacity: 0.3;
-    
-    @media (max-width: 768px) {
-      width: 100%;
-      opacity: 0.1;
-    }
+    padding: 3rem 0;
+    background-image: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.8)), 
+                     url('https://www.emaperfumes.co.za/wp-content/uploads/2025/03/home-main-banner-300x150.jpg');
   }
 `;
 
@@ -71,12 +66,14 @@ const HeroText = styled.div`
   h1 {
     font-size: 3.5rem;
     font-weight: 700;
-    color: var(--primary-color);
+    color: white;
     margin-bottom: 1.5rem;
     line-height: 1.1;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
     
     span {
       color: var(--accent-color);
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
     }
     
     @media (max-width: 768px) {
@@ -86,9 +83,10 @@ const HeroText = styled.div`
   
   p {
     font-size: 1.25rem;
-    color: var(--text-secondary);
+    color: rgba(255,255,255,0.9);
     margin-bottom: 2rem;
     line-height: 1.6;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
   }
 `;
 
@@ -302,6 +300,61 @@ const ViewAllButton = styled(Link)`
   }
 `;
 
+const ShowcaseSection = styled.section`
+  padding: 4rem 0;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+`;
+
+const ShowcaseGrid = styled.div`
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 0 15px;
+  }
+`;
+
+const ShowcaseCard = styled(motion.div)`
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  }
+  
+  img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+  }
+  
+  .content {
+    padding: 1.5rem;
+    text-align: center;
+    
+    h3 {
+      font-size: 1.25rem;
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
+    
+    p {
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+  }
+`;
+
 const Home = () => {
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -444,22 +497,23 @@ const Home = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.3 }}
             >
-              <div style={{
-                height: '400px',
-                background: 'linear-gradient(45deg, #f0f0f0, #e0e0e0)',
-                borderRadius: '10px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '4rem',
-                color: 'var(--accent-color)'
-              }}>
-                🌸
-              </div>
+              <img 
+                src="https://www.emaperfumes.co.za/wp-content/uploads/2025/04/product-ranges-mobile.jpg"
+                alt="EMA Product Ranges"
+                style={{
+                  width: '100%',
+                  height: '400px',
+                  objectFit: 'cover',
+                  borderRadius: '10px',
+                  boxShadow: '0 20px 40px rgba(0,0,0,0.1)'
+                }}
+              />
             </motion.div>
           </HeroImage>
         </HeroContent>
       </HeroSection>
+
+      <CategoriesSection />
 
       <FeaturesSection>
         <FeaturesGrid>
@@ -478,6 +532,65 @@ const Home = () => {
           ))}
         </FeaturesGrid>
       </FeaturesSection>
+
+      <ShowcaseSection>
+        <div className="container">
+          <SectionHeader>
+            <h2>Premium Collections</h2>
+            <p>Explore our exclusive fragrance collections crafted for the discerning connoisseur</p>
+          </SectionHeader>
+          
+          <ShowcaseGrid>
+            <ShowcaseCard
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
+              <img 
+                src="https://www.emaperfumes.co.za/wp-content/uploads/2024/10/ema_blackcombox4-scaled-1-1024x1024.jpg" 
+                alt="Black Collection" 
+              />
+              <div className="content">
+                <h3>Black Collection</h3>
+                <p>Sophisticated and mysterious fragrances for the modern individual</p>
+              </div>
+            </ShowcaseCard>
+            
+            <ShowcaseCard
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              viewport={{ once: true }}
+            >
+              <img 
+                src="https://www.emaperfumes.co.za/wp-content/uploads/2024/10/ema_tealcombox2-scaled-1-1024x1024.jpg" 
+                alt="Teal Collection" 
+              />
+              <div className="content">
+                <h3>Teal Collection</h3>
+                <p>Fresh and invigorating scents inspired by ocean breeze</p>
+              </div>
+            </ShowcaseCard>
+            
+            <ShowcaseCard
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
+              <img 
+                src="https://www.emaperfumes.co.za/wp-content/uploads/2024/10/ema_pinkcombox1-scaled-1-1024x1024.jpg" 
+                alt="Pink Collection" 
+              />
+              <div className="content">
+                <h3>Pink Collection</h3>
+                <p>Elegant and romantic fragrances with floral undertones</p>
+              </div>
+            </ShowcaseCard>
+          </ShowcaseGrid>
+        </div>
+      </ShowcaseSection>
 
       <ProductsSection>
         <div className="container">

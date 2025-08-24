@@ -318,6 +318,170 @@ const ProductInfo = styled.div`
   }
 `;
 
+const VariationsSection = styled.div`
+  margin-bottom: 2rem;
+  
+  h3 {
+    font-size: 1.25rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+  }
+  
+  .variation-dropdown {
+    position: relative;
+    margin-bottom: 1rem;
+  }
+  
+  .dropdown-label {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  
+  .dropdown-select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background: white;
+    font-size: 1rem;
+    color: var(--primary-color);
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+    
+    &:focus {
+      outline: none;
+      border-color: var(--accent-color);
+    }
+    
+    &:hover {
+      border-color: var(--accent-color);
+    }
+  }
+  
+  .wholesale-quantity-section {
+    padding: 1.5rem;
+    background: var(--secondary-color);
+    border-radius: 12px;
+    border-left: 4px solid var(--accent-color);
+    margin-top: 1rem;
+    
+    .selected-scent-header {
+      margin-bottom: 1.5rem;
+      
+      h4 {
+        color: var(--primary-color);
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+      
+      .scent-description {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+        line-height: 1.5;
+      }
+      
+      .inspired-by {
+        color: var(--accent-color);
+        font-weight: 500;
+        font-size: 0.9rem;
+        margin: 0;
+      }
+    }
+    
+    .quantity-pricing-table {
+      h4 {
+        color: var(--primary-color);
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+      
+      .pricing-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        
+        thead {
+          background: var(--primary-color);
+          
+          th {
+            color: white;
+            padding: 0.75rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+          }
+        }
+        
+        tbody {
+          tr {
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s ease;
+            
+            &:hover {
+              background: #f8f9fa;
+            }
+            
+            &:last-child {
+              border-bottom: none;
+            }
+          }
+          
+          td {
+            padding: 0.75rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            
+            &:first-child {
+              font-weight: 600;
+              color: var(--primary-color);
+            }
+            
+            &:nth-child(2) {
+              color: var(--accent-color);
+              font-weight: 600;
+            }
+            
+            &:last-child {
+              color: var(--text-secondary);
+              font-weight: 500;
+            }
+          }
+        }
+        
+        @media (max-width: 768px) {
+          font-size: 0.8rem;
+          
+          th, td {
+            padding: 0.5rem;
+          }
+        }
+      }
+      
+      .stock-info {
+        margin-top: 1rem;
+        padding: 0.75rem;
+        background: #f8f9fa;
+        border-radius: 6px;
+        
+        .stock-status {
+          margin: 0;
+          color: var(--text-secondary);
+          font-size: 0.9rem;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+`;
+
 const LoadingSpinner = styled.div`
   display: flex;
   justify-content: center;
@@ -330,6 +494,8 @@ const LoadingSpinner = styled.div`
 const ProductDetail = () => {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
+  const [variations, setVariations] = useState([]);
+  const [selectedVariation, setSelectedVariation] = useState(null);
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
   const { addItem } = useCartStore();
@@ -341,48 +507,110 @@ const ProductDetail = () => {
   const loadProduct = async () => {
     try {
       setLoading(true);
+      console.log('🔍 Loading product with ID:', id);
       const { data, error } = await dbHelpers.getProduct(id);
+      console.log('📊 Product response:', { data: data?.name, error });
       if (error) throw error;
       setProduct(data);
+      
+      // Load product variations
+      console.log('🔗 Loading variations for product ID:', data?.id || id);
+      await loadProductVariations(data?.id || id);
     } catch (error) {
-      console.error('Error loading product:', error);
+      console.error('❌ Error loading product:', error);
+      console.log('🔄 Falling back to mock product with ID:', id);
       // Set mock product for demo
-      setProduct({
-        id: parseInt(id),
-        name: 'Chanel No. 5',
-        brand: 'Chanel',
-        price: 129.99,
+      const mockProduct = {
+        id: id, // Keep original UUID format
+        name: 'BLACK RANGE FOR MEN',
+        brand: 'EMA Perfumes',
+        price: 299.99,
         rating: 4.8,
-        reviews_count: 1250,
-        description: 'The world\'s most iconic fragrance, Chanel No. 5 is a timeless classic that has captivated women for generations. This legendary scent features a sophisticated blend of aldehydes, ylang-ylang, rose, lily of the valley, and iris, creating an unforgettable olfactory experience.',
-        long_description: 'Created by Ernest Beaux in 1921, Chanel No. 5 revolutionized the world of perfumery with its abstract, complex composition. The fragrance opens with a sparkling burst of aldehydes and citrus, leading to a heart of exquisite florals including ylang-ylang, rose, and jasmine. The base notes of sandalwood, vetiver, and vanilla provide a warm, sensual foundation that lingers beautifully on the skin.',
+        reviews_count: 125,
+        description: 'Premium black range fragrance designed for men with sophisticated and bold scent notes',
+        long_description: 'The Men\'s Black Perfume range embodies timeless class, offering a selection of scents for every occasion and season. From the rich and enduring notes of Amber to the modern and spicy touch of Woody spicy, each fragrance caters to the different preferences of the sophisticated man.',
         notes: {
-          top: 'Aldehydes, Lemon, Bergamot, Neroli',
-          middle: 'Ylang-Ylang, Rose, Lily of the Valley, Iris, Jasmine',
-          base: 'Sandalwood, Vetiver, Vanilla, Amber, Patchouli'
+          top: 'Citrus, Bergamot, Fresh Notes',
+          middle: 'Spicy, Woody, Aromatic',
+          base: 'Amber, Musk, Sandalwood'
         },
-        size: '100ml',
+        size: '50ml',
         concentration: 'Eau de Parfum',
-        gender: 'Women',
-        brand_country: 'France',
-        stock: 25
-      });
+        gender: 'Men',
+        brand_country: 'South Africa',
+        stock: 50
+      };
+      setProduct(mockProduct);
+      
+      // Load mock variations for demo
+      await loadProductVariations(mockProduct.id);
     } finally {
       setLoading(false);
     }
   };
 
+  const loadProductVariations = async (productId) => {
+    try {
+      console.log('🔍 Loading variations for product ID:', productId);
+      // Try to load from database first
+      const { data, error } = await dbHelpers.getProductVariations(productId);
+      console.log('📊 Database response:', { data: data?.length, error });
+      if (error) throw error;
+      
+      if (data && data.length > 0) {
+        console.log('✅ Using database variations:', data.length, 'variations found');
+        setVariations(data);
+        setSelectedVariation(data[0]); // Select first variation by default
+      } else {
+        console.log('⚠️ No database variations found, using mock data');
+        // Set mock variations for demo
+        const mockVariations = [
+          { id: 1, variation_code: 'A', variation_name: 'A – Inspired by Aramis', inspired_by: 'Aramis', price: 55.00, stock: 25 },
+          { id: 2, variation_code: 'AC', variation_name: 'AC – Inspired by Armani Code', inspired_by: 'Armani Code', price: 55.00, stock: 30 },
+          { id: 3, variation_code: 'B', variation_name: 'B – Inspired by Boss Hugo Boss', inspired_by: 'Boss Hugo Boss', price: 55.00, stock: 22 },
+          { id: 4, variation_code: 'TF', variation_name: 'TF – Inspired by Tom Ford Noir', inspired_by: 'Tom Ford Noir', price: 55.00, stock: 17 }
+        ];
+        setVariations(mockVariations);
+        setSelectedVariation(mockVariations[0]);
+      }
+    } catch (error) {
+      console.error('❌ Error loading product variations:', error);
+    }
+  };
+
   const handleQuantityChange = (change) => {
     const newQuantity = quantity + change;
-    if (newQuantity >= 1 && newQuantity <= (product?.stock || 99)) {
+    const maxStock = getCurrentStock() || 99;
+    if (newQuantity >= 1 && newQuantity <= maxStock) {
       setQuantity(newQuantity);
     }
   };
 
+  const handleVariationSelect = (variation) => {
+    setSelectedVariation(variation);
+    setQuantity(1); // Reset quantity when changing variation
+  };
+
   const handleAddToCart = () => {
     if (product) {
-      addItem(product, quantity);
+      const productToAdd = {
+        ...product,
+        variation: selectedVariation,
+        price: selectedVariation?.price || product.price,
+        displayName: selectedVariation ? 
+          `${product.name} - ${selectedVariation.variation_name}` : 
+          product.name
+      };
+      addItem(productToAdd, quantity);
     }
+  };
+
+  const getCurrentPrice = () => {
+    return selectedVariation?.price || product?.price || 0;
+  };
+
+  const getCurrentStock = () => {
+    return selectedVariation?.stock || product?.stock || 0;
   };
 
   const handleShare = () => {
@@ -449,12 +677,38 @@ const ProductDetail = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6 }}
             >
-              🧴
+              {product.image_url ? (
+                <img 
+                  src={product.image_url} 
+                  alt={product.name}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    borderRadius: '10px'
+                  }}
+                />
+              ) : (
+                <div style={{ fontSize: '6rem', color: 'var(--accent-color)' }}>🧴</div>
+              )}
             </motion.div>
             <div className="thumbnails">
               {[1, 2, 3, 4].map((_, index) => (
                 <div key={index} className={`thumbnail ${index === 0 ? 'active' : ''}`}>
-                  🧴
+                  {product.image_url ? (
+                    <img 
+                      src={product.image_url} 
+                      alt={`${product.name} view ${index + 1}`}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        borderRadius: '6px'
+                      }}
+                    />
+                  ) : (
+                    <div style={{ fontSize: '1.5rem', color: 'var(--accent-color)' }}>🧴</div>
+                  )}
                 </div>
               ))}
             </div>
@@ -475,7 +729,7 @@ const ProductDetail = () => {
                   </div>
                   <span className="count">({product.reviews_count} reviews)</span>
                 </div>
-                <div className="price">${product.price}</div>
+                <div className="price">${getCurrentPrice()}</div>
               </ProductHeader>
               
               <Description>
@@ -483,6 +737,93 @@ const ProductDetail = () => {
                 <p>{product.description}</p>
                 {product.long_description && <p>{product.long_description}</p>}
               </Description>
+              
+              {variations.length > 0 && (
+                <VariationsSection>
+                  <h3>Available Scents</h3>
+                  <div className="variation-dropdown">
+                    <label className="dropdown-label">Select a Scent:</label>
+                    <select 
+                      className="dropdown-select"
+                      value={selectedVariation?.id || ''}
+                      onChange={(e) => {
+                        const variationId = e.target.value;
+                        if (variationId) {
+                          const variation = variations.find(v => v.id.toString() === variationId);
+                          if (variation) {
+                            handleVariationSelect(variation);
+                          }
+                        }
+                      }}
+                    >
+                      <option value="">Choose a scent...</option>
+                      {variations.map((variation) => (
+                        <option key={variation.id} value={variation.id}>
+                          {variation.variation_code} - {variation.variation_name} (Inspired by {variation.inspired_by})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  
+                  {selectedVariation && (
+                    <div className="wholesale-quantity-section">
+                      <div className="selected-scent-header">
+                        <h4>{selectedVariation.variation_name}</h4>
+                        <p className="scent-description">{selectedVariation.description}</p>
+                        <p className="inspired-by">Inspired by {selectedVariation.inspired_by}</p>
+                      </div>
+                      
+                      <div className="quantity-pricing-table">
+                        <h4>Wholesale Quantity Pricing</h4>
+                        <table className="pricing-table">
+                          <thead>
+                            <tr>
+                              <th>Quantity</th>
+                              <th>Price per Unit</th>
+                              <th>Total Price</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>1 - 3</td>
+                              <td>R{selectedVariation.price}</td>
+                              <td>R{(selectedVariation.price * 1).toFixed(2)} - R{(selectedVariation.price * 3).toFixed(2)}</td>
+                            </tr>
+                            <tr>
+                              <td>4 - 9</td>
+                              <td>R{(selectedVariation.price * 0.945).toFixed(2)}</td>
+                              <td>R{(selectedVariation.price * 0.945 * 4).toFixed(2)} - R{(selectedVariation.price * 0.945 * 9).toFixed(2)}</td>
+                            </tr>
+                            <tr>
+                              <td>10 - 39</td>
+                              <td>R{(selectedVariation.price * 0.927).toFixed(2)}</td>
+                              <td>R{(selectedVariation.price * 0.927 * 10).toFixed(2)} - R{(selectedVariation.price * 0.927 * 39).toFixed(2)}</td>
+                            </tr>
+                            <tr>
+                              <td>40 - 79</td>
+                              <td>R{(selectedVariation.price * 0.909).toFixed(2)}</td>
+                              <td>R{(selectedVariation.price * 0.909 * 40).toFixed(2)} - R{(selectedVariation.price * 0.909 * 79).toFixed(2)}</td>
+                            </tr>
+                            <tr>
+                              <td>80+</td>
+                              <td>R{(selectedVariation.price * 0.891).toFixed(2)}</td>
+                              <td>R{(selectedVariation.price * 0.891 * 80).toFixed(2)}+</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                        <div className="stock-info">
+                          <p className="stock-status">
+                            {selectedVariation.stock > 0 ? 
+                              `${selectedVariation.stock} units available in stock` : 
+                              'Currently out of stock'
+                            }
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </VariationsSection>
+              )}
               
               {product.notes && (
                 <Notes>
@@ -517,7 +858,7 @@ const ProductDetail = () => {
                     <span className="quantity">{quantity}</span>
                     <button
                       onClick={() => handleQuantityChange(1)}
-                      disabled={quantity >= (product.stock || 99)}
+                      disabled={quantity >= getCurrentStock()}
                     >
                       <Plus size={16} />
                     </button>
@@ -564,7 +905,12 @@ const ProductDetail = () => {
                   )}
                   <div className="info-item">
                     <span className="label">Stock:</span>
-                    <span className="value">{product.stock || 'In Stock'}</span>
+                    <span className="value">
+                      {selectedVariation ? 
+                        `${selectedVariation.stock} available` : 
+                        (product.stock || 'In Stock')
+                      }
+                    </span>
                   </div>
                 </ProductInfo>
               </PurchaseSection>

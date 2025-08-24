@@ -9,6 +9,75 @@ const FooterContainer = styled.footer`
   margin-top: auto;
 `;
 
+const FooterBanner = styled.div`
+  background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5)), 
+             url('https://www.emaperfumes.co.za/wp-content/uploads/2025/03/home-perfume-footer.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 4rem 0;
+  text-align: center;
+  color: white;
+  
+  @media (max-width: 768px) {
+    padding: 3rem 0;
+    background-image: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(0,0,0,0.6)), 
+                     url('https://www.emaperfumes.co.za/wp-content/uploads/2025/03/home-perfume-footer-768x334.jpg');
+  }
+  
+  @media (max-width: 480px) {
+    padding: 2rem 0;
+    background-image: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(0,0,0,0.6)), 
+                     url('https://www.emaperfumes.co.za/wp-content/uploads/2025/03/home-perfume-footer-300x131.jpg');
+  }
+`;
+
+const BannerContent = styled.div`
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+  
+  h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    
+    @media (max-width: 768px) {
+      font-size: 2rem;
+    }
+  }
+  
+  p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+    
+    @media (max-width: 768px) {
+      font-size: 1.125rem;
+    }
+  }
+`;
+
+const PaymentOptions = styled.div`
+  background: #f8f8f8;
+  padding: 2rem 0;
+  text-align: center;
+  
+  h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+  }
+  
+  img {
+    max-width: 300px;
+    height: auto;
+    
+    @media (max-width: 480px) {
+      max-width: 250px;
+    }
+  }
+`;
+
 const FooterContent = styled.div`
   max-width: 1200px;
   margin: 0 auto;
@@ -137,6 +206,21 @@ const Footer = () => {
 
   return (
     <FooterContainer>
+      <FooterBanner>
+        <BannerContent>
+          <h2>Experience Luxury Fragrances</h2>
+          <p>Discover our exclusive collection of premium perfumes and find your signature scent</p>
+        </BannerContent>
+      </FooterBanner>
+      
+      <PaymentOptions>
+        <h3>Secure Payment Options</h3>
+        <img 
+          src="https://www.emaperfumes.co.za/wp-content/uploads/2025/06/payment-options.png" 
+          alt="Payment Options - Visa, Mastercard, PayPal, and more"
+        />
+      </PaymentOptions>
+      
       <FooterContent>
         <FooterGrid>
           <FooterSection>

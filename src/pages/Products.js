@@ -13,25 +13,42 @@ const ProductsContainer = styled.div`
 `;
 
 const Header = styled.div`
-  background: white;
-  padding: 2rem 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4)), 
+             url('https://www.emaperfumes.co.za/wp-content/uploads/2025/03/EMA-Products_0S4A4521.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 4rem 0;
   border-bottom: 1px solid var(--border-color);
+  color: white;
+  
+  @media (max-width: 768px) {
+    padding: 3rem 0;
+  }
 `;
 
 const HeaderContent = styled.div`
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
+  text-align: center;
   
   h1 {
     font-size: 2.5rem;
-    color: var(--primary-color);
+    color: white;
     margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    
+    @media (max-width: 768px) {
+      font-size: 2rem;
+    }
   }
   
   p {
-    color: var(--text-secondary);
+    color: rgba(255,255,255,0.9);
     font-size: 1.125rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+    max-width: 600px;
+    margin: 0 auto;
   }
 `;
 

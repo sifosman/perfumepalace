@@ -34,14 +34,28 @@ const NavContainer = styled.nav`
 `;
 
 const Logo = styled(Link)`
-  font-family: 'Playfair Display', serif;
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--primary-color);
+  display: flex;
+  align-items: center;
   text-decoration: none;
   
-  &:hover {
-    color: var(--accent-color);
+  img {
+    height: 50px;
+    width: auto;
+    
+    @media (max-width: 768px) {
+      height: 40px;
+    }
+  }
+  
+  .text-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    
+    &:hover {
+      color: var(--accent-color);
+    }
   }
 `;
 
@@ -118,10 +132,18 @@ const IconButton = styled.button`
   background: transparent;
   color: var(--text-primary);
   transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   
   &:hover {
     background: var(--secondary-color);
     color: var(--accent-color);
+  }
+  
+  img {
+    width: 24px;
+    height: 24px;
   }
 `;
 
@@ -243,7 +265,12 @@ const Header = () => {
       </TopBar>
       
       <NavContainer>
-        <Logo to="/">Perfume Palace</Logo>
+        <Logo to="/">
+          <img 
+            src="https://www.emaperfumes.co.za/wp-content/uploads/2025/02/ema-products-logo.png" 
+            alt="EMA Perfumes Logo" 
+          />
+        </Logo>
         
         <NavLinks>
           <NavLink to="/">Home</NavLink>
@@ -267,17 +294,26 @@ const Header = () => {
         
         <ActionButtons>
           <IconButton as={Link} to="/cart">
-            <ShoppingCart size={20} />
+            <img 
+              src="https://www.emaperfumes.co.za/wp-content/uploads/2025/02/cart-icon.png" 
+              alt="Shopping Cart"
+            />
             {cartItemsCount > 0 && <CartBadge>{cartItemsCount}</CartBadge>}
           </IconButton>
           
           {user ? (
             <IconButton as={Link} to="/profile">
-              <User size={20} />
+              <img 
+                src="https://www.emaperfumes.co.za/wp-content/uploads/2025/02/my-account.png" 
+                alt="My Account"
+              />
             </IconButton>
           ) : (
             <IconButton as={Link} to="/login">
-              <User size={20} />
+              <img 
+                src="https://www.emaperfumes.co.za/wp-content/uploads/2025/02/my-account.png" 
+                alt="Login"
+              />
             </IconButton>
           )}
           
@@ -289,7 +325,12 @@ const Header = () => {
       
       <MobileMenu className={mobileMenuOpen ? 'open' : ''}>
         <MobileMenuHeader>
-          <Logo to="/" onClick={() => setMobileMenuOpen(false)}>Perfume Palace</Logo>
+          <Logo to="/" onClick={() => setMobileMenuOpen(false)}>
+            <img 
+              src="https://www.emaperfumes.co.za/wp-content/uploads/2025/02/ema-products-logo.png" 
+              alt="EMA Perfumes Logo" 
+            />
+          </Logo>
           <IconButton onClick={() => setMobileMenuOpen(false)}>
             <X size={24} />
           </IconButton>

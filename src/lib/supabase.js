@@ -15,7 +15,8 @@ export const TABLES = {
   ORDERS: 'orders',
   ORDER_ITEMS: 'order_items',
   USERS: 'users',
-  CART_ITEMS: 'cart_items'
+  CART_ITEMS: 'cart_items',
+  PRODUCT_VARIATIONS: 'product_variations'
 };
 
 // Helper functions for common database operations
@@ -51,6 +52,15 @@ export const dbHelpers = {
       .select('*, categories(name)')
       .eq('id', id)
       .single();
+  },
+
+  async getProductVariations(productId) {
+    return supabase
+      .from(TABLES.PRODUCT_VARIATIONS)
+      .select('*')
+      .eq('product_id', productId)
+      .eq('is_available', true)
+      .order('variation_code');
   },
 
   async getCategories() {
